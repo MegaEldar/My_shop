@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Оформление контракта | MOTORS EXCLUSIVE{% endblock %}
+
+{% block content %}
+<style>
+    /* Перекрашиваем поля ввода формы Django в темный стиль */
+    input[type="text"], input[type="email"], textarea {
+        background-color: #121212 !important;
+        color: #fff !important;
+        border: 1px solid #333 !important;
+        border-radius: 8px !important;
+        padding: 12px 15px !important;
+    }
+    input:focus, textarea:focus {
+        border-color: var(--gold) !important;
+        box-shadow: 0 0 10px rgba(212,175,55,0.2) !important;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <h2 class="mb-5 fw-bold text-uppercase gold-text text-center" style="letter-spacing: 3px;">Оформление контракта</h2>
+
+    <div class="row g-5">
+        <div class="col-md-7">
+            <div class="card card-glass p-5 shadow-lg">
+                <h4 class="mb-4 text-uppercase text-light border-bottom border-secondary pb-3">Данные владельца</h4>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="text-light">
+                        {{ form.as_p }}
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-lg w-100 mt-4 py-3">Подтвердить и подписать</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card card-glass p-5 shadow-lg position-sticky" style="top: 100px;">
+                <h4 class="mb-4 text-uppercase text-light border-bottom border-secondary pb-3">Ваша спецификация</h4>
+                <ul class="list-group list-group-flush mb-4 bg-transparent">
+                    {% for item in cart %}
+                        <li class="list-group-item d-flex justify-content-between lh-sm bg-transparent border-secondary px-0 py-3">
+                            <div>
+                                <h6 class="my-0 text-uppercase text-light">{{ item.product.name }}</h6>
+                                <small class="text-muted">Единиц: {{ item.quantity }}</small>
+                            </div>
+                            <span class="text-muted">{{ item.total_price }} ₸</span>
+                        </li>
+                    {% endfor %}
+                    <li class="list-group-item d-flex justify-content-between bg-transparent border-gold px-0 pt-4 pb-2">
+                        <span class="fw-bold text-uppercase text-light">Сумма контракта</span>
+                        <strong class="fs-4 gold-text">{{ cart.get_total_price }} ₸</strong>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

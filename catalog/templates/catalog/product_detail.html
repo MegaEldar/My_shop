@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid px-0 position-relative" style="height: 60vh; background: #000; overflow: hidden;">
+    {% if product.images.all %}
+        <img src="{{ product.images.all.0.image.url }}" class="w-100 h-100" style="object-fit: cover; opacity: 0.4; filter: blur(2px);">
+    {% endif %}
+    <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+        <h1 class="display-1 fw-bold text-white text-uppercase" style="letter-spacing: 10px;">{{ product.name }}</h1>
+        <span class="badge bg-gold text-dark fs-5 mt-3 px-4 py-2 rounded-pill">{{ product.category.name }}</span>
+    </div>
+</div>
+
+<div class="container mb-5" style="margin-top: -80px; position: relative; z-index: 10;">
+    <div class="card card-glass p-5 shadow-lg border-gold border-top border-3">
+        <div class="row align-items-center">
+            <div class="col-md-7 border-end border-secondary pe-md-5 mb-4 mb-md-0">
+                <h5 class="text-muted text-uppercase letter-spacing-1">Базовая стоимость</h5>
+                <h2 class="display-4 gold-text fw-bold mb-4">{{ product.price }} ₸</h2>
+                <h6 class="text-light text-uppercase mb-3">Детали конфигурации:</h6>
+                <p class="text-muted fs-5 lh-lg">{{ product.description|linebreaks }}</p>
+            </div>
+            
+            <div class="col-md-5 ps-md-5 text-center">
+                {% if product.stock > 0 %}
+                    <i class="bi bi-shield-check display-3 gold-text mb-3"></i>
+                    <p class="text-success mb-4">Доступно для контракта: {{ product.stock }} ед.</p>
+                    <form action="{% url 'orders:cart_add' product.id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-gold btn-lg w-100 py-4 fs-4 rounded-pill">
+                            Зарезервировать
+                        </button>
+                    </form>
+                {% else %}
+                    <i class="bi bi-shield-x display-3 text-danger mb-3"></i>
+                    <p class="text-danger mb-4">Все слоты сборки заняты</p>
+                    <button class="btn btn-outline-secondary btn-lg w-100 py-4 fs-4 rounded-pill disabled">
+                        Лист ожидания
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

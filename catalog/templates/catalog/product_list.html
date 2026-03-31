@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-lg-8 order-2 order-lg-1">
+            <h2 class="gold-text mb-4 text-uppercase fw-bold">{{ category.name }}</h2>
+            <div class="d-flex flex-column gap-4">
+                {% for product in page_obj %}
+                <div class="card card-glass flex-md-row shadow">
+                    <div class="w-100 w-md-50 position-relative" style="min-height: 250px; background: #000;">
+                        {% if product.images.all %}
+                            <img src="{{ product.images.all.0.image.url }}" class="position-absolute w-100 h-100" style="object-fit: cover; opacity: 0.8;">
+                        {% else %}
+                            <div class="h-100 d-flex align-items-center justify-content-center text-muted">Засекречено</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body p-4 d-flex flex-column justify-content-center w-100 w-md-50">
+                        <h3 class="text-light fw-bold text-uppercase">{{ product.name }}</h3>
+                        <p class="text-muted small mb-4">{{ product.description|truncatewords:8 }}</p>
+                        <h4 class="gold-text mb-4">{{ product.price }} ₸</h4>
+                        <a href="{% url 'catalog:product_detail' product.slug %}" class="btn btn-gold mt-auto w-100">Изучить ТТХ</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-lg-4 order-1 order-lg-2 mb-5">
+            <div class="card card-glass p-4 sticky-top" style="top: 100px;">
+                <h4 class="text-light border-bottom border-secondary pb-3 mb-4">
+                    <i class="bi bi-sliders2-vertical gold-text me-2"></i>Параметры поиска
+                </h4>
+                <form method="get" class="d-flex flex-column gap-3">
+                    <input type="text" name="q" class="form-control bg-dark text-light border-secondary rounded-pill px-4" placeholder="Название модели..." value="{{ request.GET.q }}">
+                    <div class="d-flex gap-2">
+                        <input type="number" name="min_price" class="form-control bg-dark text-light border-secondary rounded-pill px-3" placeholder="От (₸)">
+                        <input type="number" name="max_price" class="form-control bg-dark text-light border-secondary rounded-pill px-3" placeholder="До (₸)">
+                    </div>
+                    <select name="sort" class="form-select bg-dark text-light border-secondary rounded-pill px-4">
+                        <option value="">Без сортировки</option>
+                        <option value="price_asc">По возрастанию цены</option>
+                        <option value="price_desc">Эксклюзивные сверху</option>
+                    </select>
+                    <button type="submit" class="btn btn-gold w-100 mt-2 py-2">Применить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

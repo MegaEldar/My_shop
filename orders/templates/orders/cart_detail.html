@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Ваш Гараж | MOTORS EXCLUSIVE{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <h2 class="mb-5 fw-bold text-uppercase gold-text" style="letter-spacing: 3px;">Ваш Гараж</h2>
+
+    {% if cart|length > 0 %}
+        <div class="card card-glass mb-5 shadow-lg border-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0 bg-transparent">
+                    <thead class="text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
+                        <tr class="border-secondary">
+                            <th class="py-4 px-4 fw-normal text-muted">Модель</th>
+                            <th class="py-4 fw-normal text-muted">Кол-во</th>
+                            <th class="py-4 fw-normal text-muted">Стоимость</th>
+                            <th class="py-4 fw-normal text-muted">Итого</th>
+                            <th class="py-4 text-center fw-normal text-muted">Удалить</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart %}
+                        <tr class="border-secondary">
+                            <td class="px-4 py-4 fw-bold text-uppercase text-light">{{ item.product.name }}</td>
+                            <td class="text-light">{{ item.quantity }}</td>
+                            <td class="text-light">{{ item.price }} ₸</td>
+                            <td class="fw-bold gold-text fs-5">{{ item.total_price }} ₸</td>
+                            <td class="text-center">
+                                <a href="{% url 'orders:cart_remove' item.product.id %}" class="btn btn-outline-danger btn-sm rounded-circle" title="Удалить из гаража">
+                                    <i class="bi bi-x-lg"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="card card-glass p-4 d-flex flex-md-row justify-content-between align-items-center shadow-lg border-gold border-bottom border-3">
+            <h4 class="mb-4 mb-md-0 text-uppercase text-light">Итого по контракту: <span class="fw-bold gold-text ms-3 display-6">{{ cart.get_total_price }} ₸</span></h4>
+            <div class="d-flex gap-3 w-100 w-md-auto">
+                <a href="{% url 'catalog:home' %}" class="btn btn-outline-light rounded-pill px-4 py-2 text-uppercase w-100 w-md-auto">В шоурум</a>
+                <a href="{% url 'orders:order_create' %}" class="btn btn-gold px-5 py-2 w-100 w-md-auto">К оформлению</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="card card-glass text-center py-5 shadow-lg">
+            <i class="bi bi-car-front display-1 text-muted mb-4 d-block" style="opacity: 0.2;"></i>
+            <h3 class="text-uppercase fw-bold text-light mb-3 letter-spacing-1">Ваш гараж пуст</h3>
+            <p class="text-muted mb-5 fs-5">Самое время выбрать эксклюзивный автомобиль из нашего каталога.</p>
+            <div>
+                <a href="{% url 'catalog:home' %}" class="btn btn-gold btn-lg px-5 text-uppercase">Перейти в шоурум</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

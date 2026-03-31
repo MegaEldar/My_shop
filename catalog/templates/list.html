@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5 pt-5 mb-5">
+    <h1 class="text-center gold-text mb-5" style="font-size: 3.5rem; letter-spacing: 5px;">ЭКСКЛЮЗИВНЫЕ КЛАССЫ</h1>
+    
+    <div class="mt-5">
+        {% for category in categories %}
+        <div class="row align-items-center mb-5 {% if forloop.counter|divisibleby:2 %}flex-row-reverse{% endif %}">
+            <div class="col-md-6 p-5 text-center {% if forloop.counter|divisibleby:2 %}text-md-end{% else %}text-md-start{% endif %}">
+                <h2 class="display-3 fw-bold text-light">{{ category.name }}</h2>
+                <div style="height: 3px; width: 100px; background: var(--gold);" class="my-4 {% if forloop.counter|divisibleby:2 %}ms-auto{% endif %}"></div>
+                <p class="text-muted fs-5 mb-4">Превосходство инженерии. Индивидуальный подход к сборке. Узнайте, что значит настоящий контроль над дорогой.</p>
+                <a href="{% url 'catalog:product_list_by_category' category.slug %}" class="btn btn-gold btn-lg px-5 py-3">Посмотреть модели</a>
+            </div>
+            <div class="col-md-6">
+                <div class="card-glass d-flex align-items-center justify-content-center shadow-lg" style="height: 400px; border-left: 5px solid var(--gold);">
+                    <i class="bi bi-car-front display-1 text-muted" style="opacity: 0.1; font-size: 10rem;"></i>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">Шоурум обновляется...</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

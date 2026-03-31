@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Контракт подписан | MOTORS EXCLUSIVE{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5 text-center">
+    <div class="card card-glass p-5 shadow-lg mx-auto border-gold border-bottom border-3" style="max-width: 700px; margin-top: 10vh;">
+        <i class="bi bi-patch-check-fill display-1 gold-text mb-4 d-block" style="filter: drop-shadow(0 0 15px rgba(212,175,55,0.4));"></i>
+        <h2 class="fw-bold mb-4 text-uppercase text-light" style="letter-spacing: 2px;">Контракт успешно заключен</h2>
+        
+        <div class="bg-dark p-4 rounded-3 mb-5 border border-secondary text-start">
+            <p class="text-light fs-5 mb-2">Уважаемый клиент, благодарим за выбор <strong>MOTORS EXCLUSIVE</strong>.</p>
+            <p class="text-muted mb-0">Вашему контракту присвоен номер <strong class="gold-text fs-4">#{{ order.id }}</strong>. Ваш персональный менеджер свяжется с вами в ближайшее время для уточнения деталей передачи ключей.</p>
+        </div>
+        
+        <div class="d-flex justify-content-center gap-4 flex-column flex-sm-row">
+            <a href="{% url 'catalog:home' %}" class="btn btn-outline-light rounded-pill px-5 py-3 text-uppercase fw-bold">Вернуться в шоурум</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'orders:my_orders' %}" class="btn btn-gold px-5 py-3 text-uppercase">Кабинет владельца</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5" style="max-width: 400px;">
+    <h2 class="mb-4 text-center">Вход</h2>
+    <form method="post" class="card p-4 shadow-sm">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success w-100">Войти</button>
+    </form>
+    <p class="text-center mt-3">Нет аккаунта? <a href="{% url 'accounts:register' %}">Зарегистрироваться</a></p>
+</div>
+{% endblock %}
